@@ -1,0 +1,276 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #f8f5ff, #ffe4f2);
+  color: #2d2d2d;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #0f1117;
+}
+
+.auth-box {
+  background-color: #1a1d27;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-box h1 {
+  font-size: 1.8rem;
+  color: #7c6af7;
+}
+
+.auth-box p {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  color: #aaa;
+}
+
+.form-group input {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #2e3245;
+  background-color: #0f1117;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #7c6af7;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+button[type='submit'] {
+  padding: 0.75rem;
+  background-color: #7c6af7;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+button {
+  background: linear-gradient(135deg, #f9a8d4, #c084fc);
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+button[type='submit']:hover {
+  background-color: #6a59e0;
+}
+
+button[type='submit']:disabled {
+  background-color: #444;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background-color: #2d1b1b;
+  color: #ff6b6b;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  border: 1px solid #ff6b6b33;
+}
+
+a {
+  color: #7c6af7;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.chat-container {
+  display: flex;
+  height: 95vh;
+  width: 95%;
+  margin: auto;
+  margin-top: 2.5vh;
+  border-radius: 20px;
+  overflow: hidden;
+
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.6);
+
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+.sidebar {
+  width: 280px;
+  padding: 1.2rem;
+  background: linear-gradient(180deg, #ffffffaa, #f3e8ff);
+
+  border-right: 1px solid #eee;
+}
+
+.sidebar h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.user {
+  padding: 0.8rem 1rem;
+  margin-top: 0.6rem;
+  border-radius: 12px;
+  cursor: pointer;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transition: 0.2s;
+}
+
+.user:hover {
+  background: #f3e8ff;
+  transform: translateX(5px);
+}
+
+.user.active {
+  background: linear-gradient(135deg, #f9a8d4, #c084fc);
+  color: white;
+}
+
+.chat-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  background: #ffffff80;
+  backdrop-filter: blur(10px);
+}
+
+.messages {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.message {
+  max-width: 55%;
+  padding: 0.7rem 1rem;
+  border-radius: 16px;
+  font-size: 0.95rem;
+
+  animation: fadeIn 0.25s ease;
+}
+
+.sent {
+  background: linear-gradient(135deg, #f9a8d4, #c084fc);
+  color: white;
+  align-self: flex-end;
+
+  border-bottom-right-radius: 4px;
+}
+
+.received {
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  align-self: flex-start;
+
+  border-bottom-left-radius: 4px;
+}
+.online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+.input-box {
+  display: flex;
+  padding: 1rem;
+  gap: 10px;
+
+  background: #ffffff80;
+  backdrop-filter: blur(10px);
+}
+
+.input-box input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+
+  border-radius: 20px;
+  border: none;
+  outline: none;
+
+  background: #f3f4f6;
+}
+
+.input-box button {
+  padding: 0.7rem 1.2rem;
+  border-radius: 20px;
+  border: none;
+
+  background: linear-gradient(135deg, #f9a8d4, #c084fc);
+  color: white;
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.input-box button:hover {
+  transform: scale(1.08);
+}
+.no-chat {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: #888;
+}
